@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oficinas para o seu grupo · Feira da escola</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f6; color: #162e38; font: 1.1rem/1.5 system-ui, sans-serif; }
+    main { width: min(36rem, 92%); margin: 8vh auto; padding: clamp(1rem, 5vw, 2.5rem);
+           border-top: .4rem solid #08675e; background: white; border-radius: .6rem; }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: .4rem 0 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    small { color: #08675e; font-weight: bold; letter-spacing: .08em; }
+    form { display: flex; gap: .7rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    label { width: 100%; font-weight: 600; }
+    input, button { font: inherit; padding: .55rem .8rem; border-radius: .35rem; }
+    input { flex: 1; border: 1px solid #637583; min-width: 6rem; width: 100%; }
+    button { color: white; background: #08675e; border: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid #9a5900; outline-offset: 3px; }
+    [role="alert"] { padding: .8rem; background: #fff3e5; color: #842a10; }
+    ul { padding: 0; list-style: none; }
+    li { padding: .7rem 0; border-top: 1px solid #dbe3e4; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>FEIRA DA ESCOLA</small>
+    <h1>Oficinas para o seu grupo</h1>
+    <form method="post">
+      <label for="pessoas">Quantas pessoas vão participar?</label>
+      <input type="text" id="pessoas" name="pessoas" value="{{ request.form.get('pessoas', '') }}" autocomplete="off">
+      <button type="submit">Consultar</button>
+    </form>
+    {% if pendente %}
+      <p>Consulta pendente. Complete a integração em app.py.</p>
+    {% elif erro %}
+      <p role="alert">{{ erro }}</p>
+    {% elif resultado is defined and resultado is not none %}
+      {% if resultado %}
+        <h2>Oficinas disponíveis</h2>
+        <ul>
+          {% for oficina in resultado %}
+            <li><strong>{{ oficina["nome"] }}</strong> · {{ oficina["vagas"] }} vagas</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Nenhuma oficina disponível para o grupo.</p>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>
